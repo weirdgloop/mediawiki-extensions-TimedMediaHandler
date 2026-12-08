@@ -172,7 +172,8 @@ class ID3Handler extends TimedMediaHandler {
 	 * @return string|false The generated codec string.
 	 */
 	public function getCodecString( File $file ) {
-		$metadata = $this->unpackMetadata( $file->getMetadata() );
+		$metadata = $file->getMetadataArray();
+
 		if ( !$metadata || isset( $metadata['error'] ) ) {
 			return false;
 		}
